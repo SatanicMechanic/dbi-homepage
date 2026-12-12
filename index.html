@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://deathbutt.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A 1980s BBS login screen: DEATH BUTT INDUSTRIES in ASCII, a menu listing Congressional Independence, and a list of recent callers.">
+<meta property="og:image:alt" content="A 1980s BBS login screen: DEATH BUTT INDUSTRIES in ASCII, a menu listing Congressional Independence and LibreCanon, and a list of recent callers.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -134,6 +134,10 @@ CONNECT</pre>
 <a href="https://congressionalindependence.deathbutt.org" data-key="1"> <span class="key">&lt;1&gt;</span> <span class="t">Congressional Independence</span></a>
 <span class="dim">     House whip-count tracker</span>
 
+<a href="https://lporegon.github.io/librecanon/" data-key="2"> <span class="key">&lt;2&gt;</span> <span class="t">LibreCanon</span></a>
+<span class="dim">     Over-engineered platform for
+     bylaws and platform committees</span>
+
 <a href="ready.html" data-key="G"> <span class="key">&lt;G&gt;</span> <span class="t">Goodbye / Log off</span></a></pre></nav>
 
       <section aria-label="Last few callers"><pre><span class="hd"><span aria-hidden="true">:::</span> LAST FEW CALLERS <span aria-hidden="true">:::::::::::::::::</span></span>
@@ -150,7 +154,7 @@ CONNECT</pre>
 
     <pre class="wrap gap">You are caller 6502.
 Callers today: 1 (you).</pre>
-    <pre class="gap"><label>Selection: <input id="sel" maxlength="1" placeholder=" " autocomplete="off" autocapitalize="characters" spellcheck="false"><span class="cursor" aria-hidden="true">█</span></label></pre>
+    <pre class="gap"><span id="msg" class="dim" role="status"></span><label>Selection: <input id="sel" maxlength="1" placeholder=" " autocomplete="off" autocapitalize="characters" spellcheck="false"><span class="cursor" aria-hidden="true">█</span></label></pre>
   </div>
 </main>
 <script>
@@ -172,7 +176,7 @@ Callers today: 1 (you).</pre>
   sel.addEventListener('input', () => {
     const a = keys[sel.value.toUpperCase()];
     if (a) setTimeout(() => { sel.value = ''; a.click(); }, 300); // brief echo of the key, then go; clear so Back (bfcache) isn't stuck
-    else sel.value = '';
+    else { if (sel.value.trim()) document.getElementById('msg').textContent = 'Invalid selection.\n'; sel.value = ''; }
   });
   // Focus the prompt only with a mouse/trackpad, so phones don't pop the keyboard.
   const focusPrompt = () => { if (matchMedia('(pointer: fine)').matches) sel.focus({ preventScroll: true }); };

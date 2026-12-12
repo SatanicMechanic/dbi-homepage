@@ -193,6 +193,8 @@
   // Power-on screen of an unexpanded VIC-20: banner, bytes free, READY., cursor on the next row. No blank lines.
   write('**** CBM BASIC V2 ****\n3583 BYTES FREE\n');
   ready();
+  // A program already typed in, so a visitor can see the BASIC works. The REM is 21 of the 22 columns.
+  ['10 PRINT "HI"', '20 GOTO 10', 'REM RUN IT, ESC STOPS'].forEach(submit);
 </script>
 </body>
 </html>
