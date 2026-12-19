@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticker · Death Butt Industries</title>
+<link rel="canonical" href="https://deathbutt.org/sticker.html">
+<meta name="description" content="Saw the sticker. Want one? Make a deal.">
+<meta name="theme-color" content="#07040a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Goth club at 1:40 a.m.: black walls, a purple wash from the stage, a red bulb over the bar, fog machine on. */
+  :root {
+    --bg: #07040a;
+    --ink: #ddd3e6;     /* pale, ~14:1 on bg */
+    --dim: #9d8fab;
+    --blood: #ff3b5c;   /* links, ~6:1 on bg */
+    --violet: #7a2bbf;
+    color-scheme: dark;
+  }
+  /* Lights live on html, not body: the z-index -1 layers below paint above the root background but under body's. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    background:
+      radial-gradient(ellipse 70% 45% at 15% 0%, #4b1670aa, transparent 70%),
+      radial-gradient(ellipse 50% 35% at 90% 8%, #7d0f2a88, transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font: 400 clamp(19px, 2.4vw, 23px)/1.55 "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+  }
+  /* the sticker itself, faint and slowly turning behind the text */
+  main::before {
+    content: ""; position: fixed; z-index: -1; inset: 0; margin: auto;
+    width: min(92vmin, 900px); height: min(92vmin, 900px);
+    background: url(pentagram.png) center / contain no-repeat;
+    opacity: .07; pointer-events: none; animation: turn 240s linear infinite;
+  }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  /* fog: two blurred blobs drifting along the floor */
+  body::before, body::after {
+    content: ""; position: fixed; z-index: -1; left: -20%; bottom: -25vh; width: 140%; height: 60vh;
+    background: radial-gradient(ellipse at center, #b9a9d022, transparent 65%);
+    filter: blur(30px); pointer-events: none; animation: drift 38s ease-in-out infinite alternate;
+  }
+  body::after { bottom: -35vh; animation-duration: 53s; animation-direction: alternate-reverse; opacity: .7; }
+  @keyframes drift { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+
+  main { max-width: 34em; margin-inline: auto; padding: 12vh 24px 18vh; }
+  h1 {
+    margin: 0 0 .5em; text-align: center; font: 400 clamp(72px, 16vw, 150px)/1 "UnifrakturMaguntia", "Old English Text MT", serif;
+    color: #f4ecff; letter-spacing: .02em;
+    text-shadow: 0 0 12px #b26bff, 0 0 42px #7a2bbf, 0 0 90px #ff3b5c66;
+    animation: flicker 7s infinite;
+  }
+  /* a neon tube on its way out */
+  @keyframes flicker {
+    0%, 18%, 20%, 52%, 54%, 56%, 100% { opacity: 1; }
+    19%, 53%, 55% { opacity: .35; text-shadow: none; }
+  }
+  .orn { display: block; text-align: center; color: var(--violet); letter-spacing: 1em; margin: 2.2em 0; user-select: none; }
+  p, ol { margin: 0 0 1.3em; }
+  h1 + p::first-letter { /* illuminated drop cap */
+    float: left; font: 400 4.2em/.8 "UnifrakturMaguntia", serif; color: var(--blood);
+    margin: .08em .1em 0 0; text-shadow: 0 0 18px #ff3b5c88;
+  }
+  ol { list-style: upper-roman; padding-left: 2.2em; }
+  li { margin-bottom: 1.3em; padding-left: .4em; }
+  li::marker { color: var(--blood); font-weight: 600; }
+  a { color: var(--blood); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-shadow .3s; }
+  a:hover, a:focus-visible { text-shadow: 0 0 10px #ff3b5ccc; }
+  a:focus-visible { outline: 1px dashed var(--blood); outline-offset: 4px; }
+  .end { text-align: center; font-style: italic; font-size: 1.15em; }
+  .home { display: block; text-align: center; margin-top: 4em; font-size: .85em; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .home:hover, .home:focus-visible { color: var(--blood); }
+  ::selection { background: var(--blood); color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { h1, body::before, body::after, main::before { animation: none; } }
+  @media print { body { background: #fff; color: #000; } body::before, body::after, main::before { display: none; } h1 { text-shadow: none; color: #000; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sticker</h1>
+
+  <p>You’re at your favorite shitty bar waiting for the next band to come on and you’re scanning the layers of stickers on the column when it catches your eye. “What the fuck is that?” you exclaim. “Recyclifer? Beelzebin? I must have one!” And you see that url printed on it and you take your phone out and you find your way here only to find this is no trendsetting merch empire - it’s just a dumb little web page!</p>
+
+  <p>So where does that leave us? There is no death rock bazaar here, but still, I have these stickers, and you want one. Let’s make a deal. You do one of these two things for me, and I send you one, gratis. Relax, there’s no butt stuff involved. U.S. addresses only.</p>
+
+  <span class="orn" aria-hidden="true">✝ ✝ ✝</span>
+
+  <ol>
+    <li>Go check out the bones of my <a href="https://blackdonut.bandcamp.com/">little record label</a> and order something. It doesn’t even have to be physical goods. Then hit the <a href="https://blackdonut.bandcamp.com/contact?b=2378007037&amp;n=Wax%20Donut%20Records">contact form</a> and tell me where to send your sticker.</li>
+    <li>Read any one plank on my <a href="https://vote.stra.us/">campaign site</a>. Find the email on that page and tell me what you thought of it. Did it instantly convert you into a crazy lapel-grabbing rothbardian anarchist? Did the thought of purely voluntary interaction with your fellow man turn your stomach? Or was it something in-between? Include your mailing address.</li>
+  </ol>
+
+  <span class="orn" aria-hidden="true">✝ ✝ ✝</span>
+
+  <p class="end">That’s it! Enjoy the rest of the show.</p>
+
+  <a class="home" href="/">return to the surface</a>
+</main>
+</body>
+</html>
